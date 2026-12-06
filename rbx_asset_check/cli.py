@@ -69,6 +69,22 @@ def _write_report(path: Path, content: str) -> None:
                 pass
 
 
+def _write_stdout_report(content: str) -> None:
+    """Use UTF-8 for report bytes, independent of the terminal's text encoding."""
+    output = sys.stdout
+    binary_output = getattr(output, "buffer", None)
+    if binary_output is None:
+        # Embedded callers may redirect stdout to StringIO or another text stream.
+        output.write(content)
+        output.flush()
+        return
+    # Flush any existing text before bypassing its locale-dependent encoder.
+    # Do not reconfigure a global stream owned by an embedding application.
+    output.flush()
+    binary_output.write(content.encode("utf-8"))
+    binary_output.flush()
+
+
 def make_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="rbx-asset-check",
@@ -111,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
             _write_report(args.output, content)
             print(f"Report saved to {args.output}", file=sys.stderr)
         else:
-            sys.stdout.write(content)
+            _write_stdout_report(content)
     except (OSError, UnicodeError) as exc:
         print(f"RbxAssetCheck: Could not write report: {exc}", file=sys.stderr)
         return 2
