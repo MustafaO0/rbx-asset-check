@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original synthetic fixture. Well-formed references are not proof that assets load. -->
+<roblox version="4">
+  <Item class="Model" referent="RBX0">
+    <Properties><string name="Name">CleanAssets</string></Properties>
+    <Item class="Sound" referent="RBX1">
+      <Properties>
+        <string name="Name">Sound</string>
+        <ContentId name="SoundId"><url>rbxassetid://123456789</url></ContentId>
+      </Properties>
+    </Item>
+    <Item class="ParticleEmitter" referent="RBX2">
+      <Properties>
+        <string name="Name">BuiltinTexture</string>
+        <ContentId name="Texture"><url>rbxasset://textures/particles/sparkles_main.dds</url></ContentId>
+      </Properties>
+    </Item>
+    <Item class="Decal" referent="RBX3">
+      <Properties>
+        <string name="Name">ReusedId</string>
+        <Content name="ColorMapContent"><uri>rbxassetid://123456789</uri></Content>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>

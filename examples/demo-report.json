@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "RbxAssetCheck",
+    "version": "0.1.0"
+  },
+  "summary": {
+    "files": 1,
+    "instances": 10,
+    "references": 8,
+    "unique_asset_ids": 2,
+    "errors": 1,
+    "warnings": 2,
+    "info": 1
+  },
+  "files": [
+    {
+      "path": "examples/demo.rbxlx",
+      "instance_count": 10,
+      "references": [
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/ValidSyntaxAnimation",
+          "class_name": "Animation",
+          "property_name": "AnimationId",
+          "raw_value": "rbxassetid://123456789",
+          "kind": "asset",
+          "asset_id": "123456789"
+        },
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/UltimatePlaceholder",
+          "class_name": "Animation",
+          "property_name": "AnimationId",
+          "raw_value": "rbxassetid://0",
+          "kind": "asset",
+          "asset_id": null
+        },
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/LegacySoundReference",
+          "class_name": "Sound",
+          "property_name": "SoundId",
+          "raw_value": "https://www.roblox.com/asset/?id=987654321",
+          "kind": "asset",
+          "asset_id": "987654321"
+        },
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/EmptySound",
+          "class_name": "Sound",
+          "property_name": "SoundId",
+          "raw_value": "",
+          "kind": "empty",
+          "asset_id": null
+        },
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/BuiltinBurst",
+          "class_name": "ParticleEmitter",
+          "property_name": "Texture",
+          "raw_value": "rbxasset://textures/particles/sparkles_main.dds",
+          "kind": "builtin",
+          "asset_id": null
+        },
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/ReusedNumericId",
+          "class_name": "Decal",
+          "property_name": "ColorMapContent",
+          "raw_value": "rbxassetid://987654321",
+          "kind": "asset",
+          "asset_id": "987654321"
+        },
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/TemporaryPreview",
+          "class_name": "ImageLabel",
+          "property_name": "Image",
+          "raw_value": "rbxtemp://preview.png",
+          "kind": "temporary",
+          "asset_id": null
+        },
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/MalformedMeshReference",
+          "class_name": "MeshPart",
+          "property_name": "MeshId",
+          "raw_value": "rbxassetid://not-a-number",
+          "kind": "asset",
+          "asset_id": null
+        }
+      ],
+      "findings": [
+        {
+          "code": "placeholder_id",
+          "severity": "warning",
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/UltimatePlaceholder",
+          "class_name": "Animation",
+          "property_name": "AnimationId",
+          "value": "rbxassetid://0",
+          "message": "Asset ID 0 is a placeholder. Assign an asset or confirm this is intentional."
+        },
+        {
+          "code": "empty_asset",
+          "severity": "info",
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/EmptySound",
+          "class_name": "Sound",
+          "property_name": "SoundId",
+          "value": "",
+          "message": "This stored property is empty. It may be intentional or assigned at runtime."
+        },
+        {
+          "code": "temporary_asset",
+          "severity": "warning",
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/TemporaryPreview",
+          "class_name": "ImageLabel",
+          "property_name": "Image",
+          "value": "rbxtemp://preview.png",
+          "message": "This temporary Studio reference may expire when its File object or Studio session ends. Review it before sharing or publishing."
+        },
+        {
+          "code": "invalid_asset_id",
+          "severity": "error",
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/MalformedMeshReference",
+          "class_name": "MeshPart",
+          "property_name": "MeshId",
+          "value": "rbxassetid://not-a-number",
+          "message": "Malformed rbxassetid reference. Expected rbxassetid:// followed by a positive whole-number ID."
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "assets": [
+    {
+      "asset_id": "123456789",
+      "uses": [
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/ValidSyntaxAnimation",
+          "class_name": "Animation",
+          "property_name": "AnimationId"
+        }
+      ]
+    },
+    {
+      "asset_id": "987654321",
+      "uses": [
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/LegacySoundReference",
+          "class_name": "Sound",
+          "property_name": "SoundId"
+        },
+        {
+          "file": "examples/demo.rbxlx",
+          "instance_path": "AbilityAssets/ReusedNumericId",
+          "class_name": "Decal",
+          "property_name": "ColorMapContent"
+        }
+      ]
+    }
+  ]
+}

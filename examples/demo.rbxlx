@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original synthetic fixture. Numeric IDs demonstrate syntax, not asset availability. -->
+<roblox version="4">
+  <Item class="Folder" referent="RBX0">
+    <Properties><string name="Name">AbilityAssets</string></Properties>
+    <Item class="Animation" referent="RBX1">
+      <Properties>
+        <string name="Name">ValidSyntaxAnimation</string>
+        <ContentId name="AnimationId"><url>rbxassetid://123456789</url></ContentId>
+      </Properties>
+    </Item>
+    <Item class="Animation" referent="RBX2">
+      <Properties>
+        <string name="Name">UltimatePlaceholder</string>
+        <ContentId name="AnimationId"><url>rbxassetid://0</url></ContentId>
+      </Properties>
+    </Item>
+    <Item class="Sound" referent="RBX3">
+      <Properties>
+        <string name="Name">LegacySoundReference</string>
+        <ContentId name="SoundId"><url>https://www.roblox.com/asset/?id=987654321</url></ContentId>
+      </Properties>
+    </Item>
+    <Item class="Sound" referent="RBX4">
+      <Properties>
+        <string name="Name">EmptySound</string>
+        <ContentId name="SoundId"><null/></ContentId>
+      </Properties>
+    </Item>
+    <Item class="ParticleEmitter" referent="RBX5">
+      <Properties>
+        <string name="Name">BuiltinBurst</string>
+        <ContentId name="Texture"><url>rbxasset://textures/particles/sparkles_main.dds</url></ContentId>
+      </Properties>
+    </Item>
+    <Item class="Decal" referent="RBX6">
+      <Properties>
+        <string name="Name">ReusedNumericId</string>
+        <Content name="ColorMapContent"><uri>rbxassetid://987654321</uri></Content>
+      </Properties>
+    </Item>
+    <Item class="ImageLabel" referent="RBX7">
+      <Properties>
+        <string name="Name">TemporaryPreview</string>
+        <ContentId name="Image"><url>rbxtemp://preview.png</url></ContentId>
+      </Properties>
+    </Item>
+    <Item class="MeshPart" referent="RBX8">
+      <Properties>
+        <string name="Name">MalformedMeshReference</string>
+        <ContentId name="MeshId"><url>rbxassetid://not-a-number</url></ContentId>
+      </Properties>
+    </Item>
+    <Item class="Script" referent="RBX9">
+      <Properties>
+        <string name="Name">SourceIsNotScanned</string>
+        <ProtectedString name="Source"><![CDATA[
+-- Example source must not be executed or searched by the static property scanner.
+local example = "rbxassetid://111111111"
+]]></ProtectedString>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>
