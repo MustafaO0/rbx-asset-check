@@ -9,7 +9,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from html.parser import HTMLParser
+from io import StringIO
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -89,6 +91,43 @@ class CliTests(unittest.TestCase):
         second = self.run_cli(DEMO, "--format", "json")
         self.assertEqual(first.returncode, 0, first.stderr)
         self.assertEqual(first.stdout, second.stdout)
+
+    def test_report_stdout_is_utf8_under_legacy_windows_encoding(self) -> None:
+        name = "爆発 · Größe"
+        source = self.root / "unicode.rbxmx"
+        source.write_text(
+            '<roblox version="4"><Item class="Sound"><Properties>'
+            f'<string name="Name">{escape(name)}</string>'
+            '<ContentId name="SoundId"><url>rbxassetid://invalid</url></ContentId>'
+            '</Properties></Item></roblox>', encoding="utf-8",
+        )
+        environment = os.environ.copy()
+        environment["PYTHONIOENCODING"] = "cp1252"
+        for report_format in ("json", "html", "text"):
+            with self.subTest(format=report_format):
+                completed = subprocess.run(
+                    [sys.executable, "-m", "rbx_asset_check", str(source),
+                     "--format", report_format],
+                    cwd=PROJECT_ROOT, env=environment, capture_output=True, timeout=20,
+                )
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                self.assertIn(name.encode("utf-8"), completed.stdout)
+                decoded = completed.stdout.decode("utf-8")
+                if report_format == "json":
+                    reference = json.loads(decoded)["files"][0]["references"][0]
+                    self.assertEqual(reference["instance_path"], name)
+                elif report_format == "html":
+                    self.assertIn('<meta charset="utf-8">', decoded)
+                    self.assertIn(name, decoded)
+
+    def test_main_supports_embedded_stringio_stdout(self) -> None:
+        from rbx_asset_check.cli import main
+
+        captured = StringIO()
+        with redirect_stdout(captured):
+            result = main([str(DEMO), "--format", "json"])
+        self.assertEqual(result, 0)
+        self.assertEqual(json.loads(captured.getvalue())["summary"]["references"], 8)
 
     def test_html_report_escapes_names_and_asset_values(self) -> None:
         hostile_name = '<script>alert("asset-name")</script>'
